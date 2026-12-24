@@ -1,0 +1,735 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08172b">
+<title>A Little Christmas Magic for Aika 🎄</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #e8c77b;
+  --cream: #fff6e7;
+  --navy: #08172b;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #233f63 0%, transparent 55%),
+    linear-gradient(160deg, #071426, #102b48 60%, #071426);
+  color: var(--cream);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%, white 50%, transparent),
+    radial-gradient(2px 2px at 75% 30%, white 50%, transparent),
+    radial-gradient(1px 1px at 45% 70%, white 50%, transparent),
+    radial-gradient(2px 2px at 90% 80%, white 50%, transparent),
+    radial-gradient(1px 1px at 25% 85%, white 50%, transparent);
+  background-size: 240px 240px;
+  opacity: .5;
+}
+
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 14px;
+  z-index: 7;
+  display: flex;
+  justify-content: space-around;
+}
+
+.light {
+  width: 9px;
+  height: 13px;
+  border-radius: 50%;
+  background: #f8d78d;
+  box-shadow: 0 0 12px #f8d78d;
+  animation: twinkle 1.5s infinite alternate;
+}
+
+.light:nth-child(2n) {
+  background: #a7d9f5;
+  box-shadow: 0 0 12px #a7d9f5;
+  animation-delay: .5s;
+}
+
+.light:nth-child(3n) {
+  animation-delay: 1s;
+}
+
+@keyframes twinkle {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 700px;
+  min-height: 100vh;
+  margin: auto;
+  padding: 70px 22px 45px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(38px, 8vw, 65px);
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+
+h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.subtitle {
+  color: #c3d1e2;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 32px;
+}
+
+.scene {
+  width: 100%;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 24px;
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(232,199,123,.18);
+  backdrop-filter: blur(8px);
+}
+
+.scene-title {
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.gift-area {
+  height: 245px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 700px;
+}
+
+.gift {
+  position: relative;
+  width: 145px;
+  height: 125px;
+  cursor: pointer;
+  animation: float 2.5s ease-in-out infinite;
+  transition: transform .4s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gift:hover {
+  transform: scale(1.08);
+}
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+
+.gift-box {
+  position: absolute;
+  bottom: 0;
+  width: 145px;
+  height: 92px;
+  background: linear-gradient(130deg, #b92f43, #741b36);
+  border-radius: 5px 5px 12px 12px;
+  box-shadow: 0 15px 35px #0008;
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  width: 23px;
+  height: 100%;
+  left: 61px;
+  background: linear-gradient(90deg, #d8b56e, #fff0b3, #bd9348);
+}
+
+.gift-lid {
+  position: absolute;
+  top: 25px;
+  left: -8px;
+  width: 161px;
+  height: 30px;
+  background: linear-gradient(120deg, #e04456, #9d213a);
+  border-radius: 5px;
+  z-index: 2;
+  transform-origin: left bottom;
+  transition: transform .8s ease;
+  box-shadow: 0 5px 12px #0005;
+}
+
+.gift-lid::before {
+  content: "";
+  position: absolute;
+  width: 23px;
+  height: 30px;
+  left: 69px;
+  background: #e8c77b;
+}
+
+.bow {
+  position: absolute;
+  top: -20px;
+  left: 57px;
+  width: 32px;
+  height: 25px;
+  border: 7px solid #f0d58e;
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(-20deg);
+}
+
+.bow::after {
+  content: "";
+  position: absolute;
+  width: 32px;
+  height: 25px;
+  border: 7px solid #f0d58e;
+  border-radius: 50% 50% 50% 0;
+  left: 17px;
+  top: -7px;
+  transform: rotate(35deg);
+}
+
+.gift.open .gift-lid {
+  transform: translate(-35px, -75px) rotate(-25deg);
+}
+
+.gift.open {
+  animation: none;
+}
+
+.gift.open .gift-box {
+  box-shadow: 0 0 45px #f0d58e66;
+}
+
+.tap-text {
+  color: #e8d9c3;
+  font-size: 11px;
+  letter-spacing: 2px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .4; }
+}
+
+.button {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: rgba(232,199,123,.08);
+  padding: 13px 25px;
+  border-radius: 40px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.button:hover {
+  background: var(--gold);
+  color: #14263d;
+}
+
+.music-button {
+  position: fixed;
+  top: 26px;
+  right: 16px;
+  z-index: 10;
+  background: rgba(255,255,255,.1);
+  border: 1px solid #ffffff44;
+  color: white;
+  border-radius: 30px;
+  padding: 10px 13px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.letter {
+  width: 100%;
+  margin-top: 25px;
+  padding: 30px 24px;
+  background: linear-gradient(145deg, #fff8e9, #ead9bd);
+  border-radius: 8px;
+  color: #39465a;
+  box-shadow: 0 15px 45px #0005;
+  text-align: left;
+  animation: appear .9s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-top {
+  font-size: 10px;
+  color: #997747;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.letter h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 40px;
+  font-weight: 400;
+  color: #8d5260;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.letter p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  color: #a16b78;
+  font-size: 32px;
+  text-align: right;
+  margin-top: 20px;
+}
+
+.surprise {
+  margin-top: 28px;
+  animation: appear 1s ease;
+}
+
+.surprise h2 {
+  font-family: 'Great Vibes', cursive;
+  color: var(--gold);
+  font-size: 48px;
+  font-weight: 400;
+  margin: 18px 0;
+}
+
+.surprise p {
+  color: #d7e2ee;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+.snowflake {
+  font-size: 35px;
+  margin: 15px;
+}
+
+.footer {
+  margin-top: 40px;
+  color: #8294a9;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+@media(max-width: 480px) {
+  .container { padding: 75px 16px 30px; }
+  .scene { padding: 15px 10px; }
+  .gift-area { height: 215px; }
+  .letter { padding: 25px 19px; }
+  .letter p { font-size: 19px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+<div class="stars"></div>
+<div class="lights" id="lights"></div>
+
+<button class="music-button" id="musicBtn" onclick="toggleMusic()">
+  ♫ Music: OFF
+</button>
+
+<main class="container">
+
+  <div class="top-label">✦ A little Christmas surprise ✦</div>
+
+  <h1>Merry Christmas,<br><span>Aika</span> 💝</h1>
+
+  <p class="subtitle">A LITTLE MAGIC, JUST FOR YOU</p>
+
+  <section class="scene" id="giftScene">
+
+    <div class="scene-title">Something special is waiting...</div>
+
+    <div class="gift-area">
+      <div class="gift" id="gift" onclick="openGift()">
+        <div class="gift-box"></div>
+        <div class="gift-lid"></div>
+        <div class="bow"></div>
+      </div>
+    </div>
+
+    <p class="tap-text" id="tapText">
+      ✧ TAP THE GIFT TO OPEN ✧
+    </p>
+
+    <p style="font-size:11px;color:#9fb1c6;margin-top:12px;">
+      Made with a little thought and lots of Christmas magic.
+    </p>
+
+  </section>
+
+  <section class="letter hidden" id="letter">
+
+    <div class="letter-top">✦ A LETTER FROM THE HEART ✦</div>
+
+    <h2>Dear Aika,</h2>
+
+    <p>
+      Christmas is a season of little wonders,
+      warm moments, and unexpected happiness.
+    </p>
+
+    <p>
+      And today, I wanted to send a little piece
+      of that magic your way.
+    </p>
+
+    <p>
+      Even though this is just a small digital gift,
+      I hope it brings a genuine smile to your face.
+      Some people make ordinary days a little more
+      special simply by being themselves.
+    </p>
+
+    <p>
+      I hope your Christmas is filled with beautiful
+      memories, peaceful moments, endless laughter,
+      and reasons to smile.
+    </p>
+
+    <p>
+      May the coming year bring you wonderful
+      opportunities, happiness, and everything
+      your heart has been wishing for.
+    </p>
+
+    <p>
+      Keep shining, keep smiling, and never lose
+      that beautiful spark that makes you you.
+    </p>
+
+    <div class="signature">
+      With warm wishes ✨
+    </div>
+
+  </section>
+
+  <section class="surprise hidden" id="surprise">
+
+    <div class="snowflake">❄️ 🎄 ❄️</div>
+
+    <h2>One Last Little Wish...</h2>
+
+    <p>
+      May your days be as beautiful as a
+      winter snowfall, and may your dreams
+      find their way to reality.
+    </p>
+
+    <p style="margin-top:20px;color:#e8c77b;">
+      You deserve all the beautiful things
+      life has to offer. 💝
+    </p>
+
+    <div style="font-size:32px;margin-top:24px;">
+      ✨ Merry Christmas, Aika! ✨
+    </div>
+
+    <button class="button" style="margin-top:30px;"
+      onclick="restartGift()">
+      EXPERIENCE AGAIN ↻
+    </button>
+
+  </section>
+
+  <button class="button hidden" id="surpriseBtn"
+    style="margin-top:25px;" onclick="showSurprise()">
+    OPEN ONE LAST SURPRISE ✨
+  </button>
+
+  <div class="footer">
+    CREATED WITH CHRISTMAS MAGIC · 2026
+  </div>
+
+</main>
+
+<script>
+// CHRISTMAS LIGHTS
+const lights = document.getElementById("lights");
+
+for(let i=0; i<35; i++){
+  const light = document.createElement("div");
+  light.className = "light";
+  lights.appendChild(light);
+}
+
+// SNOWFALL ANIMATION
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let flakes = [];
+
+function resizeCanvas(){
+  width = canvas.width = window.innerWidth;
+  height = canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+for(let i=0; i<100; i++){
+  flakes.push({
+    x: Math.random()*width,
+    y: Math.random()*height,
+    r: Math.random()*3+1,
+    speed: Math.random()*1.5+.4,
+    drift: Math.random()*.7-.35
+  });
+}
+
+function snowAnimation(){
+  ctx.clearRect(0,0,width,height);
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  ctx.beginPath();
+
+  flakes.forEach(f=>{
+    ctx.moveTo(f.x,f.y);
+    ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+
+    f.y += f.speed;
+    f.x += f.drift;
+
+    if(f.y>height){
+      f.y = -5;
+      f.x = Math.random()*width;
+    }
+
+    if(f.x>width) f.x=0;
+    if(f.x<0) f.x=width;
+  });
+
+  ctx.fill();
+  requestAnimationFrame(snowAnimation);
+}
+
+snowAnimation();
+
+// GIFT OPENING
+let opened = false;
+
+function openGift(){
+  if(opened) return;
+  opened = true;
+
+  document.getElementById("gift").classList.add("open");
+  document.getElementById("tapText").textContent =
+    "✨ YOUR LITTLE SURPRISE IS HERE ✨";
+
+  setTimeout(()=>{
+    document.getElementById("letter").classList.remove("hidden");
+
+    document.getElementById("surpriseBtn").classList.remove("hidden");
+
+    document.getElementById("letter").scrollIntoView({
+      behavior:"smooth",
+      block:"center"
+    });
+  },900);
+}
+
+// FINAL SURPRISE
+function showSurprise(){
+  document.getElementById("surprise").classList.remove("hidden");
+  document.getElementById("surpriseBtn").classList.add("hidden");
+
+  document.getElementById("surprise").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+// RESTART
+function restartGift(){
+  opened = false;
+
+  document.getElementById("gift").classList.remove("open");
+  document.getElementById("letter").classList.add("hidden");
+  document.getElementById("surprise").classList.add("hidden");
+  document.getElementById("surpriseBtn").classList.add("hidden");
+
+  document.getElementById("tapText").textContent =
+    "✧ TAP THE GIFT TO OPEN ✧";
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ORIGINAL BACKGROUND MUSIC
+// Synthesized using Web Audio API, no external music file.
+
+let audioCtx = null;
+let masterGain = null;
+let musicTimer = null;
+let musicOn = false;
+let noteIndex = 0;
+
+const melody = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 880.00, 783.99,
+  659.25, 783.99, 1046.5, 783.99,
+  698.46, 659.25, 587.33, 523.25
+];
+
+function playNote(freq, time){
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+
+  osc.type = "sine";
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(0.0001,time);
+  gain.gain.exponentialRampToValueAtTime(.045,time+.06);
+  gain.gain.exponentialRampToValueAtTime(.0001,time+.65);
+
+  osc.connect(gain);
+  gain.connect(masterGain);
+
+  osc.start(time);
+  osc.stop(time+.7);
+}
+
+function musicLoop(){
+  if(!musicOn) return;
+
+  const now = audioCtx.currentTime;
+  playNote(melody[noteIndex],now);
+
+  // Soft lower harmony
+  if(noteIndex%4===0){
+    playNote(melody[noteIndex]/2,now+.05);
+  }
+
+  noteIndex = (noteIndex+1)%melody.length;
+}
+
+async function toggleMusic(){
+  const btn = document.getElementById("musicBtn");
+
+  if(!musicOn){
+    try {
+      if(!audioCtx){
+        audioCtx = new (window.AudioContext ||
+          window.webkitAudioContext)();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = .55;
+        masterGain.connect(audioCtx.destination);
+      }
+
+      if(audioCtx.state === "suspended"){
+        await audioCtx.resume();
+      }
+
+      musicOn = true;
+      noteIndex = 0;
+      musicLoop();
+
+      musicTimer = setInterval(musicLoop,650);
+      btn.textContent = "♫ Music: ON";
+
+    } catch(error) {
+      btn.textContent = "Music unavailable";
+      console.log(error);
+    }
+
+  } else {
+    musicOn = false;
+    clearInterval(musicTimer);
+    masterGain.gain.setTargetAtTime(
+      0,audioCtx.currentTime,.1
+    );
+    btn.textContent = "♫ Music: OFF";
+  }
+
+  if(musicOn && masterGain.gain.value===0){
+    masterGain.gain.setTargetAtTime(
+      .55,audioCtx.currentTime,.1
+    );
+  }
+}
+</script>
+
+</body>
+</html>
